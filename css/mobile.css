@@ -52,6 +52,8 @@
   body[data-page="members"] .page-hero .container { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   body[data-page="members"] .m-back { top: 0; right: 0; }
 
+  body[data-page="spirit-life"] .welcome-media { display: none; }
+
   /* other image banners */
   .welcome-media img, .ministry-card .media-thumb, .video-frame { aspect-ratio: 16 / 9; }
 

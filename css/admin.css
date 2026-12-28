@@ -134,3 +134,7 @@ a.stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
   .modal-body { padding: var(--sp-4); }
   .modal-actions .btn { flex: 1; }
 }
+
+.slide-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0; }
+.slide-list figure { margin: 0; text-align: center; }
+.slide-list img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 8px; }

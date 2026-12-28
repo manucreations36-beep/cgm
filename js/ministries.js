@@ -44,5 +44,5 @@ async function detail() {
     ${m.mission ? `<div class="callout"><strong>Our mission</strong><p>${h(m.mission)}</p></div>` : ''}
     ${m.leader ? `<p><strong>Ministry leader:</strong> ${h(m.leader)}</p>` : ''}
     ${activities.length ? `<div><h2 class="h3">What we do</h2><ul class="check-list">${activities.map((a) => `<li>${h(a)}</li>`).join('')}</ul></div>` : ''}
-    <div class="button-row"><a class="btn btn-primary" href="contact.html">Join this ministry</a><a class="btn btn-outline" href="ministries.html">All ministries</a></div>`;
+    <div class="button-row"><a class="btn btn-primary" href="missions.html#volunteer">Join this ministry</a><a class="btn btn-outline" href="ministries.html">All ministries</a></div>`;
 }

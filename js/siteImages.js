@@ -17,6 +17,7 @@ export function loadSiteImages() {
     if (error) logError('site_images', error);
     cache = Object.fromEntries((data || []).map((r) => [r.slot, r]));
     applySiteImages();
+    await startSlides(); // optional: a missing hero_slides table just means no slides
     return cache;
   })();
   return promise;
@@ -38,4 +39,42 @@ export function applySiteImages(root = document) {
       el.style.setProperty('--hero-image', `url("${url.replace(/"/g, '%22')}")`);
     }
   });
+}
+
+async function startSlides(root = document) {
+  const heroes = [...root.querySelectorAll('[data-site-image$="_hero"]')];
+  if (!heroes.length) return;
+  const { data, error } = await supabase.from('hero_slides').select('slot,image_url').order('created_at');
+  if (error) return logError('hero_slides', error);
+  heroes.forEach((el) => {
+    const urls = (data || []).filter((r) => r.slot === el.dataset.siteImage).map((r) => resolveImageUrl(r.image_url)).filter(Boolean);
+    if (urls.length) slideshow(el, urls);
+  });
+}
+
+function slideshow(el, urls) {
+  let current = 0;
+  let timer;
+  const dots = document.createElement('div');
+  dots.className = 'hero-dots';
+  const show = (i) => {
+    current = i;
+    el.style.setProperty('--hero-image', `url("${urls[i].replace(/"/g, '%22')}")`);
+    [...dots.children].forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
+    new Image().src = urls[(i + 1) % urls.length]; // preload the next one
+  };
+  if (urls.length > 1) {
+    urls.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', `Show slide ${i + 1}`);
+      dot.addEventListener('click', () => { clearInterval(timer); show(i); }); // choosing a slide stops autoplay
+      dots.append(dot);
+    });
+    el.append(dots);
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => show((current + 1) % urls.length), 5000);
+    }
+  }
+  show(0);
 }

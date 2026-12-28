@@ -385,3 +385,11 @@ a.card:hover, .card:hover { box-shadow: var(--shadow); }
 
 /* keeps banner text readable over the lighter overlay */
 .page-hero h1, .page-hero p, .page-hero .eyebrow { text-shadow: 0 1px 8px rgba(0,0,0,.65); }
+
+.page-hero { position: relative; }
+.hero-dots { position: absolute; right: 8px; bottom: 4px; display: flex; z-index: 2; }
+.hero-dots button { width: 24px; height: 24px; display: grid; place-items: center; }
+.hero-dots button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.55); }
+.hero-dots button[aria-current="true"]::before { background: var(--gold); }
+
+#volunteer { scroll-margin-top: var(--header-h); }
