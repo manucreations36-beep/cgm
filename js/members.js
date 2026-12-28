@@ -115,7 +115,7 @@ async function refresh() {
   const session = data?.session;
   if (!session || recovering) {
     show('gate');
-    view(recovering ? 'reset' : 'signin');
+    view(recovering ? 'reset' : location.hash === '#signup' ? 'signup' : 'signin');
     return;
   }
   const { data: member, error } = await supabase.from('members').select('*').eq('id', session.user.id).maybeSingle();

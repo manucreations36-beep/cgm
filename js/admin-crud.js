@@ -102,7 +102,7 @@ function fieldHTML(f, value, isNew) {
     case 'number':
       return `<div class="form-field">${label}<input type="number" step="1" id="${id}" name="${f.key}" value="${h(value ?? 0)}"></div>`;
     case 'slug':
-      return `<div class="form-field">${label}<input type="text" id="${id}" name="${f.key}" value="${h(value ?? '')}" data-from="${h(f.from)}" autocapitalize="off"${req}><p class="hint">Used in the page address. Letters, numbers and dashes only.</p></div>`;
+      return `<div class="form-field">${label}<input type="text" id="${id}" name="${f.key}" value="${h(value ?? '')}" data-from="${h(f.from)}" autocapitalize="off"${req}></div>`;
     case 'image':
     case 'file':
     case 'private': {

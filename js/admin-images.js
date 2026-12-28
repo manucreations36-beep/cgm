@@ -12,8 +12,7 @@ export async function renderImages(root) {
   if (error) { logError('site_images', error); root.innerHTML = `<p class="form-error">Could not load images: ${h(error.message)}</p>`; return; }
   const bySlot = Object.fromEntries((data || []).map((r) => [r.slot, r]));
 
-  root.innerHTML = `<p class="muted intro">Upload a photo for any spot on the website. Wide, landscape photos (at least 1600px) work best for banners. JPG, PNG or WebP, up to 5&nbsp;MB. “Remove” puts back the built-in default.</p>
-    <div class="image-grid">${siteImageSlots.map(({ slot, label }) => {
+  root.innerHTML = `  <div class="image-grid">${siteImageSlots.map(({ slot, label }) => {
       const url = resolveImageUrl(bySlot[slot]?.image_url);
       return `<article class="card image-slot" data-slot="${h(slot)}">
         <div class="slot-preview">${url ? `<img src="${h(url)}" alt="${h(label)}">` : '<span class="muted">Using default</span>'}</div>

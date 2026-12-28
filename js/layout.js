@@ -158,7 +158,8 @@ function addMobileParts(page, main) {
   h1.innerHTML = `<span class="d-only">${h1.innerHTML}</span><span class="m-only">Welcome to ${site.name}</span>`;
   h1.insertAdjacentHTML('afterend', `<p class="m-only">${site.tagline}</p>`);
   const join = hero.querySelector('.hero-actions .btn-gold');
-  if (join) join.innerHTML = `<span class="d-only">${join.textContent}</span><span class="m-only">Join us</span>`;
+  join?.classList.add('d-only');
+  join?.insertAdjacentHTML('afterend', '<a class="btn btn-gold m-only" href="members.html#signup">Join us</a>');
   const s = nextService();
   hero.insertAdjacentHTML('afterend', `<div class="m-next"><h2>Next service</h2><a href="about.html#times">
     <i class="ico fa-regular fa-calendar-days" aria-hidden="true"></i><span><strong>${s.day} · ${s.label}</strong>${s.time}</span>

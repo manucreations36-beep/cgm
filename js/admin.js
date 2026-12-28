@@ -186,8 +186,7 @@ async function renderDashboard(view) {
 // ---------- users & roles (super admin only; RLS enforces this server-side too) ----------
 async function renderUsers(view) {
   if (!state.isSuper) { view.innerHTML = '<p class="form-error">Only a Super admin can manage users.</p>'; return; }
-  view.innerHTML = `<p class="muted intro">A new staff member should first create an account on the sign-in page (“Create staff account”). They will then appear here, and you can tick the roles they should have. Roles cover the whole content manager; only Super admins can manage users.</p>
-    <div class="table-wrap"><table class="admin-table"><thead><tr><th scope="col">Name</th><th scope="col">Email</th>
+  view.innerHTML = `<div class="table-wrap"><table class="admin-table"><thead><tr><th scope="col">Name</th><th scope="col">Email</th>
     ${ALL_ROLES.map((r) => `<th scope="col">${h(ROLE_LABELS[r])}</th>`).join('')}</tr></thead><tbody>${emptyRow(6, 'Loading…')}</tbody></table></div>`;
   const tbody = view.querySelector('tbody');
 
