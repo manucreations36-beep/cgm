@@ -1,5 +1,5 @@
 // =========================================================
-// gallery.js — photo gallery; categories come from the data itself
+// gallery.js, photo gallery; categories come from the data itself
 // =========================================================
 import { supabase, logError } from './supabase.js';
 import { loadSiteImages } from './siteImages.js';

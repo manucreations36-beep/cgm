@@ -1,5 +1,5 @@
 // =========================================================
-// admin-ui.js — small UI pieces shared by the admin screens
+// admin-ui.js, small UI pieces shared by the admin screens
 // =========================================================
 import { escapeHTML as h, formatDate, formatDateTime } from './utilities.js';
 
@@ -7,7 +7,7 @@ export const get = (row, path) => path.split('.').reduce((o, k) => (o == null ? 
 
 /** Renders one table cell according to its column type. */
 export function cell(value, type) {
-  if (value === null || value === undefined || value === '') return '<span class="muted">—</span>';
+  if (value === null || value === undefined || value === '') return '<span class="muted">-</span>';
   switch (type) {
     case 'date': return h(formatDate(value, { year: 'numeric', month: 'short', day: 'numeric' }));
     case 'datetime': return h(formatDateTime(value));

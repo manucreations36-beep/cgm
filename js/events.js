@@ -1,5 +1,5 @@
 // =========================================================
-// events.js — upcoming + past events, live countdown to the next
+// events.js, upcoming + past events, live countdown to the next
 // event, and event registration (saved to event_registrations).
 // =========================================================
 import { supabase, logError } from './supabase.js';
@@ -19,7 +19,7 @@ export async function init() {
   const upcoming = events.filter(isUpcoming);
   const past = events.filter((e) => !isUpcoming(e)).reverse();
 
-  mount('[data-mount="upcoming"]', upcoming, (e) => eventCard(e, { register: true }), 'No upcoming events posted yet — please check back soon.');
+  mount('[data-mount="upcoming"]', upcoming, (e) => eventCard(e, { register: true }), 'No upcoming events posted yet, please check back soon.');
   const hasPast = mount('[data-mount="past"]', past, (e) => eventCard(e));
   document.querySelector('[data-section="past"]').hidden = !hasPast;
 
@@ -31,7 +31,7 @@ export async function init() {
   startCountdown(upcoming[0]);
 
   const select = document.getElementById('reg-event');
-  select.innerHTML = upcoming.map((e) => `<option value="${h(e.id)}">${h(e.title)} — ${formatDate(e.event_date)}</option>`).join('');
+  select.innerHTML = upcoming.map((e) => `<option value="${h(e.id)}">${h(e.title)}, ${formatDate(e.event_date)}</option>`).join('');
   document.addEventListener('click', (e) => {
     const btn = e.target.closest?.('[data-register]');
     if (!btn) return;
@@ -54,7 +54,7 @@ function startCountdown(event) {
   const tick = () => {
     const diff = target - Date.now();
     if (diff <= 0) {
-      document.getElementById('countdown-units').innerHTML = '<p class="countdown-live">This event is happening now — join us!</p>';
+      document.getElementById('countdown-units').innerHTML = '<p class="countdown-live">This event is happening now, join us!</p>';
       return clearInterval(timer);
     }
     set('cd-days', Math.floor(diff / 86400000));

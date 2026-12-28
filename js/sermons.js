@@ -1,5 +1,5 @@
 // =========================================================
-// sermons.js — searchable sermon archive with filters,
+// sermons.js, searchable sermon archive with filters,
 // a featured embedded video, notes download and sharing.
 // =========================================================
 import { supabase, logError } from './supabase.js';

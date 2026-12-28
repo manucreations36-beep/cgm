@@ -1,5 +1,5 @@
 // =========================================================
-// admin-crud.js — list / add / edit / delete for every content type
+// admin-crud.js, list / add / edit / delete for every content type
 // described in admin-schema.js (sermons, events, ministries, blog, …)
 // =========================================================
 import { supabase, logError, uploadFile, resolveImageUrl } from './supabase.js';

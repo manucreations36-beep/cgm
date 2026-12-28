@@ -1,5 +1,5 @@
 // =========================================================
-// spirit-life.js — Spirit Life page: latest devotionals from the blog
+// spirit-life.js, Spirit Life page: latest devotionals from the blog
 // =========================================================
 import { supabase, logError } from './supabase.js';
 import { loadSiteImages } from './siteImages.js';

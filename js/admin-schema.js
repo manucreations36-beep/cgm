@@ -1,5 +1,5 @@
 // =========================================================
-// admin-schema.js — describes what staff can manage. Add a field or a new
+// admin-schema.js, describes what staff can manage. Add a field or a new
 // content type here and the admin screen is generated automatically.
 //
 // Field types: text · textarea · number · date · datetime · checkbox ·
@@ -111,7 +111,7 @@ export const adminTables = {
       { key: 'title', label: 'Title', type: 'text', required: true },
       { key: 'category', label: 'Category', type: 'text', required: true, placeholder: 'e.g. Update, Leadership, Finance, Prayer' },
       { key: 'body', label: 'Message (leave a blank line between paragraphs)', type: 'textarea', rows: 10, required: true },
-      { key: 'attachment_path', label: 'Attachment — private, members only (PDF, Word, …)', type: 'private', nameField: 'attachment_name' },
+      { key: 'attachment_path', label: 'Attachment, private, members only (PDF, Word, …)', type: 'private', nameField: 'attachment_name' },
       { key: 'attachment_name', label: 'Attachment name shown to members', type: 'text', placeholder: 'e.g. Budget 2027.pdf' },
       { key: 'pinned', label: 'Pin to the top', type: 'checkbox' },
       { key: 'published', label: 'Published (visible to approved members only)', type: 'checkbox' },

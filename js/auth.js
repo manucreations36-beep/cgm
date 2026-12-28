@@ -1,5 +1,5 @@
 // =========================================================
-// auth.js — Supabase Auth helpers + staff role lookup.
+// auth.js, Supabase Auth helpers + staff role lookup.
 // NOTE: hiding screens in the browser is only a convenience. The real
 // protection is Row Level Security in the database (sql/policies.sql).
 // =========================================================

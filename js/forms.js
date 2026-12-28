@@ -1,5 +1,5 @@
 // =========================================================
-// forms.js — every public form in one place: validation rules
+// forms.js, every public form in one place: validation rules
 // (mirroring the database limits) + the Supabase insert for each.
 // =========================================================
 import { supabase, logError } from './supabase.js';
@@ -202,7 +202,7 @@ export const submitRegistration = (v) =>
     phone: orNull(v.phone), guests: Number(v.guests || 0), notes: orNull(v.notes),
   });
 
-/** Footer newsletter form(s) — present on every public page. */
+/** Footer newsletter form(s), present on every public page. */
 export function bindNewsletter() {
   document.querySelectorAll('form[data-newsletter]').forEach((form) =>
     bindForm(form, {

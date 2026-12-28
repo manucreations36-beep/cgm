@@ -1,5 +1,5 @@
 // =========================================================
-// members.js — the Members area (members.html)
+// members.js, the Members area (members.html)
 //   signed out  → sign in / create account / forgot password
 //   pending     → "awaiting approval" (no confidential content is loaded)
 //   approved    → confidential updates, profile, privacy controls
@@ -65,7 +65,7 @@ function wireAuthForms() {
     await refresh();
   });
 
-  // Create account — validated with the same rules as every other form
+  // Create account, validated with the same rules as every other form
   bindForm($('form-m-signup'), {
     schema: schemas.memberSignup,
     keepValues: false,
@@ -122,7 +122,7 @@ async function refresh() {
   if (error) logError('members', error);
 
   if (!member) return notice('No membership found for this account',
-    'You are signed in as ' + session.user.email + ', but this account has not joined the members area yet. If you are a church member, you can request access below — a church leader will approve it.', { join: true });
+    'You are signed in as ' + session.user.email + ', but this account has not joined the members area yet. If you are a church member, you can request access below, a church leader will approve it.', { join: true });
   if (member.status === 'pending') return notice('Your membership is awaiting approval',
     'Thank you for joining, ' + (member.fullname || 'friend') + '. A church leader will confirm your membership shortly. Members-only updates will appear here as soon as you are approved.');
   if (member.status === 'suspended') return notice('Your membership is on hold',

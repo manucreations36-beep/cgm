@@ -1,5 +1,5 @@
 // =========================================================
-// config.js — the ONLY file you must edit to connect the site.
+// config.js, the ONLY file you must edit to connect the site.
 //
 // Supabase Dashboard → Project Settings → API:
 //   • Project URL            → SUPABASE_URL
@@ -12,7 +12,7 @@ export const CONFIG = {
 
   MEDIA_BUCKET: 'site-media', // images (public)
   DOCS_BUCKET: 'documents',   // downloadable files (public)
-  MEMBER_BUCKET: 'member-files', // confidential attachments (PRIVATE — members only)
+  MEMBER_BUCKET: 'member-files', // confidential attachments (PRIVATE, members only)
 
   // Optional features. Leave false until the matching backend piece is set up.
   features: {

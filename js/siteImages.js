@@ -1,5 +1,5 @@
 // =========================================================
-// siteImages.js — applies the editable "Website images" (managed in
+// siteImages.js, applies the editable "Website images" (managed in
 // Admin → Website images) to any element with data-site-image="slot".
 //   <img data-site-image="home_welcome" src="fallback.jpg">   → sets src
 //   <section data-site-image="about_hero" class="page-hero">  → sets --hero-image

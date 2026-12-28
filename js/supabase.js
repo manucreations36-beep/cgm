@@ -1,5 +1,5 @@
 // =========================================================
-// supabase.js — the single Supabase client + storage helpers.
+// supabase.js, the single Supabase client + storage helpers.
 //   import { supabase } from './supabase.js';
 // =========================================================
 import { createClient } from './vendor/supabase-js.js';
@@ -13,7 +13,7 @@ if (!isConfigured()) {
 }
 
 // New-style "sb_publishable_…" keys are not JWTs, so they must be sent in the
-// `apikey` header only — never as a Bearer token. A signed-in user's real JWT
+// `apikey` header only, never as a Bearer token. A signed-in user's real JWT
 // is left untouched.
 export function keyAwareFetch(key, baseFetch = (...a) => fetch(...a)) {
   const isOpaque = key.startsWith('sb_publishable_') || key.startsWith('sb_secret_');

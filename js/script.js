@@ -1,5 +1,5 @@
 // =========================================================
-// script.js — entry point loaded by EVERY page.
+// script.js, entry point loaded by EVERY page.
 //   1. renders the shared header/footer
 //   2. wires up site-wide behaviour
 //   3. loads the page's own module (chosen by <body data-page="…">)

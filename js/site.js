@@ -1,12 +1,12 @@
 // =========================================================
-// site.js — church details used across the whole website.
+// site.js, church details used across the whole website.
 // Change a phone number, address or service time HERE and every page updates.
 // =========================================================
 export const site = {
   name: 'Christ Global Missions',
   short: 'CGM',
   tagline: 'Proclaiming Jesus, Changing Humanity',
-  scripture: 'Matthew 28:18–20',
+  scripture: 'Matthew 28:18-20',
   theme: 'Spirit Life',
   themeScripture: 'John 6:63',
   location: 'Opposite Mephi Hospital, Kilifi, Kenya',
@@ -24,13 +24,13 @@ export const site = {
 };
 
 export const serviceTimes = [
-  { day: 'Sunday', time: '7:00 – 8:30 am', label: "Ministers' Service" },
-  { day: 'Sunday', time: '9:00 – 11:30 am', label: 'Main Service' },
+  { day: 'Sunday', time: '7:00 - 8:30 am', label: "Ministers' Service" },
+  { day: 'Sunday', time: '9:00 - 11:30 am', label: 'Main Service' },
   { day: 'Monday', time: '6:00 pm', label: 'Prayers' },
   { day: 'Tuesday', time: 'Evening', label: 'PW Praise & Prayer' },
-  { day: 'Wednesday', time: '6:00 – 8:30 pm', label: 'Midweek Service' },
-  { day: 'Thursday', time: '6:00 – 7:00 pm', label: 'Discipleship Class' },
-  { day: 'Friday', time: '9:00 pm – 12:00 am', label: 'Friday Service' },
+  { day: 'Wednesday', time: '6:00 - 8:30 pm', label: 'Midweek Service' },
+  { day: 'Thursday', time: '6:00 - 7:00 pm', label: 'Discipleship Class' },
+  { day: 'Friday', time: '9:00 pm - 12:00 am', label: 'Friday Service' },
   { day: 'Saturday', time: '5:00 pm', label: 'Praise & Worship Practice' },
 ];
 

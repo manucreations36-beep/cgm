@@ -1,5 +1,5 @@
 // =========================================================
-// blog.js — article list (blog.html) and single article (post.html?slug=…)
+// blog.js, article list (blog.html) and single article (post.html?slug=…)
 // =========================================================
 import { supabase, logError, resolveImageUrl } from './supabase.js';
 import { loadSiteImages } from './siteImages.js';
@@ -52,11 +52,11 @@ async function post() {
   document.getElementById('post-meta').textContent = `${p.author || 'Christ Global Missions'} · ${formatDate(p.created_at)}`;
   const image = resolveImageUrl(p.featured_image);
   if (image) document.querySelector('.page-hero')?.style.setProperty('--hero-image', `url("${image}")`);
-  setMeta({ title: `${p.title} — Christ Global Missions`, description: (p.excerpt || p.content || '').slice(0, 155), image });
+  setMeta({ title: `${p.title} | Christ Global Missions`, description: (p.excerpt || p.content || '').slice(0, 155), image });
   body.innerHTML = paragraphs(p.content);
 
   const url = location.href;
-  const text = encodeURIComponent(`${p.title} — ${url}`);
+  const text = encodeURIComponent(`${p.title}, ${url}`);
   document.getElementById('post-share').innerHTML = `
     <span>Share:</span>
     <a class="icon-btn" href="https://wa.me/?text=${text}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>

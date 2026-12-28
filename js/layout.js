@@ -1,5 +1,5 @@
 // =========================================================
-// layout.js — renders the shared header, footer and floating buttons
+// layout.js, renders the shared header, footer and floating buttons
 // from js/site.js, so every page stays consistent from ONE place.
 // =========================================================
 import { site, serviceTimes, navLinks, moreLinks } from './site.js';
@@ -24,7 +24,7 @@ function headerHTML(page) {
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="${site.name} — home">
+    <a class="brand" href="index.html" aria-label="${site.name}, home">
       <img src="${site.logo}" alt="" width="48" height="48">
       <span class="brand-text"><strong>${site.name}</strong><span>Kilifi · ${site.short}</span></span>
     </a>
@@ -64,7 +64,7 @@ function footerHTML() {
         <img src="${site.logo}" alt="${site.name} logo" width="52" height="52" loading="lazy">
         <span><strong>${site.name}</strong><span>${site.tagline}</span></span>
       </div>
-      <p class="desc">${site.tagline} — ${site.scripture}. A Christ-centred church in Kilifi, raising disciples and sending missionaries to the nations.</p>
+      <p class="desc">${site.tagline}, ${site.scripture}. A Christ-centred church in Kilifi, raising disciples and sending missionaries to the nations.</p>
       <div class="footer-social">${socialLinks()}</div>
     </div>
     <nav aria-label="Footer">

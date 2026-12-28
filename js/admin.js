@@ -1,5 +1,5 @@
 // =========================================================
-// admin.js — staff dashboard shell: access check, navigation,
+// admin.js, staff dashboard shell: access check, navigation,
 // dashboard counts, users & roles, optional analytics.
 // Screens: admin-crud.js · admin-inbox.js · admin-images.js
 // =========================================================
@@ -113,7 +113,7 @@ async function route() {
     if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   document.getElementById('admin-title').textContent = title;
-  document.title = `${title} — CGM Admin`;
+  document.title = `${title}, CGM Admin`;
 
   try {
     const leadersOnly = (section === 't' && adminTables[arg]?.leadersOnly) || section === 'members';
@@ -178,7 +178,7 @@ async function renderDashboard(view) {
       <ul class="check-list">
         <li><strong>Add content:</strong> open Sermons, Events, Blog, Gallery… and press “Add”. Tick <em>Published</em> to put it on the website; leave it unticked to save a draft.</li>
         <li><strong>Change a picture:</strong> Website images → upload a new banner or photo.</li>
-        <li><strong>See responses:</strong> Inbox shows messages, prayer requests, giving pledges, volunteers and registrations — you can export any list to Excel (CSV).</li>
+        <li><strong>See responses:</strong> Inbox shows messages, prayer requests, giving pledges, volunteers and registrations, you can export any list to Excel (CSV).</li>
         <li><strong>Members area:</strong> Super admins and Pastors approve new members and post confidential updates under “Members area”. Everyone on staff can see how many members are active.</li>
       </ul></div></section>`;
 }
@@ -202,7 +202,7 @@ async function renderUsers(view) {
   const has = new Set((roles.data || []).map((r) => `${r.user_id}:${r.role}`));
   const me = state.session.user.id;
   tbody.innerHTML = (profiles.data || []).length
-    ? profiles.data.map((p) => `<tr><td data-label="Name">${h(p.fullname || '—')}${p.id === me ? ' <span class="badge badge-live">You</span>' : ''}</td><td data-label="Email">${h(p.email || '')}</td>
+    ? profiles.data.map((p) => `<tr><td data-label="Name">${h(p.fullname || '-')}${p.id === me ? ' <span class="badge badge-live">You</span>' : ''}</td><td data-label="Email">${h(p.email || '')}</td>
         ${ALL_ROLES.map((r) => {
           const self = p.id === me && r === 'super_admin';
           return `<td data-label="${h(ROLE_LABELS[r])}"><input type="checkbox" data-user="${h(p.id)}" data-role="${r}" aria-label="${h(ROLE_LABELS[r])} for ${h(p.fullname || p.email || 'user')}"${has.has(`${p.id}:${r}`) ? ' checked' : ''}${self ? ' disabled title="You cannot remove your own Super admin role"' : ''}></td>`;

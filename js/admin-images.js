@@ -1,5 +1,5 @@
 // =========================================================
-// admin-images.js — "Website images": replace banners and photos
+// admin-images.js, "Website images": replace banners and photos
 // across the site without touching any code.
 // =========================================================
 import { supabase, logError, uploadFile, resolveImageUrl } from './supabase.js';

@@ -1,5 +1,5 @@
 // =========================================================
-// utilities.js — small helpers shared by every page
+// utilities.js, small helpers shared by every page
 // =========================================================
 
 /** Escape text before putting it into innerHTML (prevents XSS from CMS content). */

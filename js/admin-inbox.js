@@ -1,5 +1,5 @@
 // =========================================================
-// admin-inbox.js — everything the public sent through the website forms:
+// admin-inbox.js, everything the public sent through the website forms:
 // messages, prayer requests, giving pledges, volunteers, registrations, newsletter
 // =========================================================
 import { supabase, logError } from './supabase.js';

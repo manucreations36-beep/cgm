@@ -1,5 +1,5 @@
 // =========================================================
-// navigation.js — header behaviour: scroll state, mobile menu,
+// navigation.js, header behaviour: scroll state, mobile menu,
 // dropdown, dark mode, and the search panel.
 // =========================================================
 export function initHeaderScroll() {

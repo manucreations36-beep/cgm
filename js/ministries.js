@@ -1,5 +1,5 @@
 // =========================================================
-// ministries.js — ministries list (ministries.html) and a single
+// ministries.js, ministries list (ministries.html) and a single
 // ministry (ministry.html?slug=…)
 // =========================================================
 import { supabase, logError, resolveImageUrl } from './supabase.js';
@@ -36,7 +36,7 @@ async function detail() {
   if (m.tagline) tagline.textContent = m.tagline; else tagline.remove();
   const image = resolveImageUrl(m.image);
   if (image) document.querySelector('.page-hero')?.style.setProperty('--hero-image', `url("${image}")`);
-  setMeta({ title: `${m.name} — Christ Global Missions`, description: (m.description || m.tagline || '').slice(0, 155), image });
+  setMeta({ title: `${m.name} | Christ Global Missions`, description: (m.description || m.tagline || '').slice(0, 155), image });
 
   const activities = (m.activities || []).filter(Boolean);
   body.innerHTML = `

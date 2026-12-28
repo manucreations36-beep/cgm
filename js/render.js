@@ -1,5 +1,5 @@
 // =========================================================
-// render.js — HTML templates for content cards, shared by the
+// render.js, HTML templates for content cards, shared by the
 // Home page and the dedicated Sermons / Events / Blog / … pages.
 // Every value from the database is escaped.
 // =========================================================

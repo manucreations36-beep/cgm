@@ -1,5 +1,5 @@
 // =========================================================
-// resources.js — downloadable resources grouped by category
+// resources.js, downloadable resources grouped by category
 // =========================================================
 import { supabase, logError } from './supabase.js';
 import { loadSiteImages } from './siteImages.js';

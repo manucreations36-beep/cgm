@@ -1,5 +1,5 @@
 // =========================================================
-// search.js — real site search across sermons, events,
+// search.js, real site search across sermons, events,
 // ministries and articles (published content only).
 // =========================================================
 import { supabase, logError } from './supabase.js';

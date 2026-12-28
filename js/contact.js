@@ -1,5 +1,5 @@
 // =========================================================
-// contact.js — contact message + prayer request forms
+// contact.js, contact message + prayer request forms
 // =========================================================
 import { loadSiteImages } from './siteImages.js';
 import { bindForm, schemas, submitContact, submitPrayer } from './forms.js';

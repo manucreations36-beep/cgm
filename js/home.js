@@ -1,5 +1,5 @@
 // =========================================================
-// home.js — Home page: live ministries, sermons, events,
+// home.js, Home page: live ministries, sermons, events,
 // testimonies, gallery strip and latest articles.
 // =========================================================
 import { supabase, logError } from './supabase.js';
@@ -37,7 +37,7 @@ export async function init() {
   mount('[data-mount="ministries"]', ministries.data, ministryCard, 'Ministry information is coming soon.');
   const sermonFallback = getSiteImage('default_sermon');
   mount('[data-mount="sermons"]', sermons.data, (s) => sermonCard(s, sermonFallback), 'Sermons will appear here soon.');
-  mount('[data-mount="events"]', events.data, (e) => eventCard(e), 'No events scheduled right now — please check back soon.');
+  mount('[data-mount="events"]', events.data, (e) => eventCard(e), 'No events scheduled right now, please check back soon.');
 
   // Optional sections disappear entirely when there is nothing to show.
   hideSection('testimonials', !mount('[data-mount="testimonials"]', testimonials.data, testimonialCard));

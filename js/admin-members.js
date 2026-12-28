@@ -1,5 +1,5 @@
 // =========================================================
-// admin-members.js — leaders (Super admin / Pastor) manage church members:
+// admin-members.js, leaders (Super admin / Pastor) manage church members:
 // approve, suspend, remove, see who is active, export.
 // The database enforces this too (sql/members.sql); other roles get no data.
 // =========================================================

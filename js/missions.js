@@ -1,5 +1,5 @@
 // =========================================================
-// missions.js — missions page: volunteer sign-up form
+// missions.js, missions page: volunteer sign-up form
 // =========================================================
 import { loadSiteImages } from './siteImages.js';
 import { volunteerAreas } from './site.js';

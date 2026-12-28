@@ -1,5 +1,5 @@
 // =========================================================
-// donate.js — Give page.
+// donate.js, Give page.
 //
 // Default ("pledge") mode: records a pledge in the database; the giver then
 // completes the gift by M-Pesa, bank or in person (details on the page).
@@ -50,7 +50,7 @@ export async function init() {
         redirect(data.authorization_url);
       } catch (err) {
         logError('initiate-payment', err);
-        showToast('Your pledge is saved. Online checkout is unavailable — please use M-Pesa or bank transfer above.', 'error');
+        showToast('Your pledge is saved. Online checkout is unavailable, please use M-Pesa or bank transfer above.', 'error');
         return { ok: true, silent: true }; // we already told the visitor what happened
       }
       return { ok: true };

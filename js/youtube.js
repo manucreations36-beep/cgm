@@ -1,5 +1,5 @@
 // =========================================================
-// youtube.js — OPTIONAL latest-videos strip (CONFIG.features.youtubeFeed).
+// youtube.js, OPTIONAL latest-videos strip (CONFIG.features.youtubeFeed).
 // Needs the `youtube-feed` Edge Function (see supabase/functions).
 // Sermons you add in Admin → Sermons embed with no extra setup.
 // =========================================================

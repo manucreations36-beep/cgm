@@ -1,5 +1,5 @@
 // =========================================================
-// facebook.js — Facebook Page plugin, loaded only when the
+// facebook.js, Facebook Page plugin, loaded only when the
 // section scrolls into view (keeps the page fast and private).
 // =========================================================
 import { site } from './site.js';

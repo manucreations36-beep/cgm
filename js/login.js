@@ -1,5 +1,5 @@
 // =========================================================
-// login.js — staff sign in / sign up / forgot + reset password
+// login.js, staff sign in / sign up / forgot + reset password
 // =========================================================
 import { supabase } from './supabase.js';
 import { redirect } from './utilities.js';
