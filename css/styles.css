@@ -393,3 +393,6 @@ a.card:hover, .card:hover { box-shadow: var(--shadow); }
 .hero-dots button[aria-current="true"]::before { background: var(--gold); }
 
 #volunteer { scroll-margin-top: var(--header-h); }
+.value-media { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; border-radius: 12px; margin-bottom: 14px; }
+.value-graphic { padding: 0; overflow: hidden; }
+.value-graphic .value-media { margin: 0; border-radius: 0; }

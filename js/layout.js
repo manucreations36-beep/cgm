@@ -82,7 +82,7 @@ function footerHTML() {
     <div>
       <h2>Stay connected</h2>
       <ul class="footer-contact">
-        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:${site.phoneRaw}">${site.phone}</a></li>
+        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:${site.phoneRaw}">Pastor Sifa: ${site.phone}</a></li>
         <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:${site.email}">${site.email}</a></li>
         <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${site.location}</span></li>
       </ul>

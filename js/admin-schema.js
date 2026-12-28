@@ -167,6 +167,7 @@ export const inboxTables = {
 export const siteImageSlots = [
   ['home_hero', 'Home banner'], ['home_welcome', 'Home welcome section'],
   ['about_hero', 'About banner'], ['about_story', 'About story'],
+  ['about_mission', 'Mission card'], ['about_vision', 'Vision card'], ['about_beliefs', 'Beliefs card'],
   ['leader_senior', 'Senior pastor photo'], ['leader_associate', 'Associate pastor photo'], ['leader_youth', 'Youth leader photo'],
   ['ministries_hero', 'Ministries banner'], ['sermons_hero', 'Sermons banner'], ['events_hero', 'Events banner'],
   ['missions_hero', 'Missions banner'], ['spirit_life_hero', 'Spirit Life banner'], ['spirit_life_badge', 'Spirit Life badge'],
