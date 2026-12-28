@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Members Area — Christ Global Missions</title>
+<meta name="description" content="Members-only area of Christ Global Missions for confidential church communication.">
+<meta name="theme-color" content="#123D82">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{if(localStorage.getItem('cgm-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="members">
+<div class="page-loader" aria-hidden="true"><span></span></div>
+<main id="main">
+  <section class="page-hero page-hero--compact">
+    <div class="container"><span class="eyebrow">Members only</span><h1>Members area</h1>
+      <p class="lead">A private space for confidential updates and communication with the members of Christ Global Missions.</p></div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <p class="auth-notice" id="member-config-warning" hidden>The members area is not connected yet. The website owner needs to add the Supabase details in <code>js/config.js</code>.</p>
+      <div id="member-loading"><p class="muted center">Loading…</p></div>
+
+      <div id="member-gate" hidden>
+        <div class="grid grid-2 members-grid">
+          <div class="stack">
+            <span class="eyebrow">Why join</span>
+            <h2>A private space for our church family</h2>
+            <ul class="check-list">
+              <li>Confidential updates from the pastors and leadership</li>
+              <li>Announcements for members before they are made public</li>
+              <li>Documents and notes shared with members only</li>
+            </ul>
+            <p class="muted">Every new member is confirmed by a church leader before they can see anything. We record only the <em>days</em> you visit this area, so leaders can see how many members are active — never what you read. Read our <a href="privacy.html">Privacy Policy</a>.</p>
+          </div>
+          <div class="card form-card">
+            <p class="auth-message" id="member-message" role="alert" hidden></p>
+
+            <section id="mv-signin" aria-label="Member sign in">
+              <h2 class="h3">Member sign in</h2>
+              <form id="form-m-signin" class="form-grid" novalidate>
+                <div class="form-field"><label for="ms-email">Email</label><input id="ms-email" name="email" type="email" required autocomplete="username"></div>
+                <div class="form-field"><label for="ms-pass">Password</label><input id="ms-pass" name="password" type="password" required autocomplete="current-password"></div>
+                <button type="submit" class="btn btn-primary">Sign in</button>
+              </form>
+              <div class="auth-links"><a href="#" data-mview="forgot">Forgot password?</a><a href="#" data-mview="signup">New here? Create an account</a></div>
+            </section>
+
+            <section id="mv-signup" aria-label="Create a member account" hidden>
+              <h2 class="h3">Create a member account</h2>
+              <form id="form-m-signup" class="form-grid" novalidate>
+                <div class="form-field"><label for="mu-name">Full name</label><input id="mu-name" name="fullname" autocomplete="name"></div>
+                <div class="form-field"><label for="mu-email">Email</label><input id="mu-email" name="email" type="email" autocomplete="email"></div>
+                <div class="form-field"><label for="mu-phone">Phone (helps us confirm you)</label><input id="mu-phone" name="phone" type="tel" autocomplete="tel"></div>
+                <div class="form-field"><label for="mu-pass">Password (8+ characters)</label><input id="mu-pass" name="password" type="password" autocomplete="new-password"></div>
+                <div class="form-field checkbox-field"><label><input type="checkbox" name="consent"> <span>I agree to the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a></span></label></div>
+                <button type="submit" class="btn btn-gold">Create account</button>
+              </form>
+              <div class="auth-links"><a href="#" data-mview="signin">← Back to sign in</a></div>
+            </section>
+
+            <section id="mv-forgot" aria-label="Reset password" hidden>
+              <h2 class="h3">Reset your password</h2>
+              <form id="form-m-forgot" class="form-grid" novalidate>
+                <div class="form-field"><label for="mf-email">Email</label><input id="mf-email" name="email" type="email" required autocomplete="email"></div>
+                <button type="submit" class="btn btn-primary">Send reset link</button>
+              </form>
+              <div class="auth-links"><a href="#" data-mview="signin">← Back to sign in</a></div>
+            </section>
+
+            <section id="mv-reset" aria-label="Choose a new password" hidden>
+              <h2 class="h3">Choose a new password</h2>
+              <form id="form-m-reset" class="form-grid" novalidate>
+                <div class="form-field"><label for="mr-pass">New password (8+ characters)</label><input id="mr-pass" name="password" type="password" required autocomplete="new-password"></div>
+                <button type="submit" class="btn btn-primary">Save new password</button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <div id="member-notice" hidden>
+        <div class="card form-card center stack notice-card">
+          <i class="fa-solid fa-hourglass-half notice-icon" aria-hidden="true"></i>
+          <h2 id="member-notice-title"></h2>
+          <p class="muted" id="member-notice-text"></p>
+          <form id="join-form" class="form-grid" hidden novalidate style="text-align:left">
+            <div class="form-field"><label for="join-name">Full name</label><input id="join-name" name="fullname" autocomplete="name"></div>
+            <div class="form-field"><label for="join-phone">Phone (optional)</label><input id="join-phone" name="phone" type="tel" autocomplete="tel"></div>
+            <button type="submit" class="btn btn-gold">Request membership</button>
+          </form>
+          <p><button type="button" class="btn btn-outline" data-signout>Sign out</button></p>
+        </div>
+      </div>
+
+      <div id="member-portal" hidden>
+        <div class="portal-head">
+          <div><span class="eyebrow">Members only</span><h2 id="portal-welcome">Welcome</h2>
+            <p class="muted">This area is confidential. Please do not share it outside the church family.</p></div>
+          <button type="button" class="btn btn-outline btn-sm" data-signout>Sign out</button>
+        </div>
+        <div class="section-head row portal-updates-head"><h2 class="h3">Latest updates</h2>
+          <div><label class="visually-hidden" for="post-category">Filter updates by category</label><select id="post-category" hidden></select></div></div>
+        <div class="grid post-list" id="post-list"><p class="empty-note">Loading updates…</p></div>
+
+        <div class="grid grid-2 portal-extras">
+          <section class="card form-card" aria-labelledby="profile-title"><h2 class="h3" id="profile-title">My details</h2>
+            <form id="profile-form" class="form-grid" novalidate>
+              <div class="form-field"><label for="profile-name">Full name</label><input id="profile-name" name="fullname" autocomplete="name"></div>
+              <div class="form-field"><label for="profile-phone">Phone</label><input id="profile-phone" name="phone" type="tel" autocomplete="tel"></div>
+              <button type="submit" class="btn btn-primary">Save details</button>
+            </form></section>
+          <section class="card form-card" aria-labelledby="privacy-title"><h2 class="h3" id="privacy-title">Your privacy</h2>
+            <p class="muted">We record the days you open this area so leaders can see how many members are active. We never record what you read. You can leave at any time.</p>
+            <p><a class="link-arrow" href="privacy.html">Read the Privacy Policy <span aria-hidden="true">→</span></a></p>
+            <p><button type="button" class="btn btn-danger btn-sm" id="delete-account"><i class="fa-solid fa-trash" aria-hidden="true"></i> Delete my account</button></p></section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<noscript><p style="position:fixed;bottom:0;left:0;right:0;background:#fff4d6;color:#6b4e00;padding:.8rem;text-align:center;z-index:9999">This website needs JavaScript to show its content. Please enable JavaScript.</p></noscript>
+<script>
+/* Safety net: if the site's scripts never start (page opened as a file, blocked CDN, very old browser), say so. */
+setTimeout(function () {
+  if (window.__cgmBooted) return;
+  var asFile = location.protocol === 'file:';
+  var box = document.createElement('div');
+  box.setAttribute('role', 'alert');
+  box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#fff4d6;color:#5c4200;padding:14px 18px;font:15px/1.5 system-ui,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.2)';
+  box.innerHTML = asFile
+    ? '<strong>This page was opened as a file.</strong> Browsers block the website\u2019s scripts that way, so the menu, footer and content cannot load. Preview it with <code>node scripts/serve.mjs</code> (then open http://localhost:8080) or upload the site to your web host.'
+    : '<strong>The website\u2019s scripts did not load.</strong> Please check your internet connection and refresh the page.';
+  if (document.body) document.body.appendChild(box);
+  var loader = document.querySelector('.page-loader');
+  if (loader) loader.style.display = 'none';
+}, 3000);
+</script>
+<script type="module" src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact & Prayer Requests — Christ Global Missions Kilifi</title>
+<meta name="description" content="Contact Christ Global Missions in Kilifi, Kenya, send a prayer request, and find our service times and directions.">
+<meta name="theme-color" content="#123D82">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christ Global Missions">
+<meta property="og:title" content="Contact & Prayer Requests — Christ Global Missions Kilifi">
+<meta property="og:description" content="Contact Christ Global Missions in Kilifi, Kenya, send a prayer request, and find our service times and directions.">
+<meta property="og:image" content="%SITE_URL%/assets/logos/cgm-logo-main.png">
+<meta property="og:url" content="%SITE_URL%/contact.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="%SITE_URL%/contact.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{if(localStorage.getItem('cgm-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="contact">
+<div class="page-loader" aria-hidden="true"><span></span></div>
+<main id="main">
+  <section class="page-hero" data-site-image="contact_hero">
+    <div class="container">
+      <span class="eyebrow">Say hello</span>
+      <h1>Contact us</h1>
+      <p class="lead">We would love to hear from you, pray with you and welcome you this Sunday.</p>
+    </div>
+  </section>
+  <section class="section--tight"><div class="container grid grid-4">
+    <div class="card info-card"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><strong>Visit</strong><span data-site="location"></span></div></div>
+    <div class="card info-card"><i class="fa-solid fa-phone" aria-hidden="true"></i><div><strong>Call</strong><a data-site="phone" href="#"></a></div></div>
+    <div class="card info-card"><i class="fa-solid fa-envelope" aria-hidden="true"></i><div><strong>Email</strong><a data-site="email" href="#" style="word-break:break-all"></a></div></div>
+    <div class="card info-card"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i><div><strong>WhatsApp</strong><a data-site="whatsapp" data-keep-text href="#" target="_blank" rel="noopener noreferrer">Chat with us</a></div></div>
+  </div></section>
+  <section class="section"><div class="container grid grid-2" style="align-items:start">
+    <div><div class="section-head"><span class="eyebrow">Write to us</span><h2>Send a message</h2></div>
+      <form class="card form-card form-grid" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-field"><label for="c-name">Full name</label><input id="c-name" name="fullname" autocomplete="name"></div>
+          <div class="form-field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-field"><label for="c-phone">Phone (optional)</label><input id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div class="form-field"><label for="c-subject">Subject</label><input id="c-subject" name="subject"></div>
+        </div>
+        <div class="form-field"><label for="c-message">Message</label><textarea id="c-message" name="message"></textarea></div>
+        <p class="form-note">By sending this you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+        <button type="submit" class="btn btn-primary">Send message</button>
+      </form></div>
+    <div id="prayer"><div class="section-head"><span class="eyebrow">We will pray with you</span><h2>Prayer request</h2></div>
+      <form class="card form-card form-grid" id="prayer-form" novalidate>
+        <div class="form-row">
+          <div class="form-field"><label for="p-name">Full name</label><input id="p-name" name="fullname" autocomplete="name"></div>
+          <div class="form-field"><label for="p-email">Email (optional)</label><input id="p-email" name="email" type="email" autocomplete="email"></div>
+        </div>
+        <div class="form-field"><label for="p-phone">Phone (optional)</label><input id="p-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="form-field"><label for="p-request">Your prayer request</label><textarea id="p-request" name="request"></textarea></div>
+        <div class="form-field checkbox-field"><label><input type="checkbox" name="is_private"> Keep this request private (only the pastors will see it)</label></div>
+        <p class="form-note">By sending this you agree to our <a href="privacy.html">Privacy Policy</a>.</p>
+        <button type="submit" class="btn btn-gold"><i class="fa-solid fa-hands-praying" aria-hidden="true"></i> Submit prayer request</button>
+      </form></div>
+  </div></section>
+  <section class="section section--alt"><div class="container split">
+    <div class="stack"><span class="eyebrow">Plan your visit</span><h2>Service times &amp; directions</h2>
+      <p class="muted">We are <span data-site="location"></span>.</p>
+      <div class="card form-card"><ul class="service-list on-light" data-service-times></ul></div></div>
+    <iframe class="map-frame" data-map title="Map to Christ Global Missions, Kilifi" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div></section>
+</main>
+<noscript><p style="position:fixed;bottom:0;left:0;right:0;background:#fff4d6;color:#6b4e00;padding:.8rem;text-align:center;z-index:9999">This website needs JavaScript to show its content. Please enable JavaScript.</p></noscript>
+<script>
+/* Safety net: if the site's scripts never start (page opened as a file, blocked CDN, very old browser), say so. */
+setTimeout(function () {
+  if (window.__cgmBooted) return;
+  var asFile = location.protocol === 'file:';
+  var box = document.createElement('div');
+  box.setAttribute('role', 'alert');
+  box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#fff4d6;color:#5c4200;padding:14px 18px;font:15px/1.5 system-ui,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.2)';
+  box.innerHTML = asFile
+    ? '<strong>This page was opened as a file.</strong> Browsers block the website\u2019s scripts that way, so the menu, footer and content cannot load. Preview it with <code>node scripts/serve.mjs</code> (then open http://localhost:8080) or upload the site to your web host.'
+    : '<strong>The website\u2019s scripts did not load.</strong> Please check your internet connection and refresh the page.';
+  if (document.body) document.body.appendChild(box);
+  var loader = document.querySelector('.page-loader');
+  if (loader) loader.style.display = 'none';
+}, 3000);
+</script>
+<script type="module" src="js/script.js"></script>
+</body>
+</html>

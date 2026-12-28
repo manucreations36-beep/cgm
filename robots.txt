@@ -1,0 +1,10 @@
+# Christ Global Missions — robots.txt
+User-agent: *
+Allow: /
+# Private areas: never shown in search results
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /members.html
+Disallow: /404.html
+
+Sitemap: %SITE_URL%/sitemap.xml

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sermons & Messages — Christ Global Missions</title>
+<meta name="description" content="Watch and search sermons from Christ Global Missions in Kilifi. Filter by speaker, series, topic, scripture and year.">
+<meta name="theme-color" content="#123D82">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Christ Global Missions">
+<meta property="og:title" content="Sermons & Messages — Christ Global Missions">
+<meta property="og:description" content="Watch and search sermons from Christ Global Missions in Kilifi. Filter by speaker, series, topic, scripture and year.">
+<meta property="og:image" content="%SITE_URL%/assets/logos/cgm-logo-main.png">
+<meta property="og:url" content="%SITE_URL%/sermons.html">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="%SITE_URL%/sermons.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>try{if(localStorage.getItem('cgm-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/mobile.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body data-page="sermons">
+<div class="page-loader" aria-hidden="true"><span></span></div>
+<main id="main">
+  <section class="page-hero" data-site-image="sermons_hero">
+    <div class="container">
+      <span class="eyebrow">Word of God</span>
+      <h1>Sermons &amp; messages</h1>
+      <p class="lead">Catch up on the teaching that is shaping our church family.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar" role="search" aria-label="Filter sermons">
+        <label class="visually-hidden" for="sermon-search">Search sermons</label>
+        <input type="search" id="sermon-search" placeholder="Search by title, speaker, scripture…">
+        <label class="visually-hidden" for="filter-speaker">Speaker</label><select id="filter-speaker"><option value="">All speakers</option></select>
+        <label class="visually-hidden" for="filter-series">Series</label><select id="filter-series"><option value="">All series</option></select>
+        <label class="visually-hidden" for="filter-topic">Topic</label><select id="filter-topic"><option value="">All topics</option></select>
+        <label class="visually-hidden" for="filter-scripture">Scripture</label><select id="filter-scripture"><option value="">All scripture</option></select>
+        <label class="visually-hidden" for="filter-year">Year</label><select id="filter-year"><option value="">All years</option></select>
+        <button type="button" class="btn btn-ghost btn-sm" id="sermon-reset">Reset</button>
+      </div>
+      <p class="muted" id="sermon-count" aria-live="polite"></p>
+      <div id="sermon-featured" class="prose-wide" style="margin-block:1.5rem 3rem" hidden></div>
+      <div class="grid grid-3" id="sermon-grid"><p class="empty-note">Loading sermons…</p></div>
+    </div>
+  </section>
+  <section class="section section--alt"><div class="container center stack">
+    <span class="eyebrow">Subscribe</span><h2>Never miss a message</h2>
+    <p class="muted">Subscribe to our YouTube channel for every service and teaching.</p>
+    <p><a class="btn btn-primary" data-site="youtube" data-keep-text href="#" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i> Subscribe on YouTube</a></p>
+  </div></section>
+</main>
+<noscript><p style="position:fixed;bottom:0;left:0;right:0;background:#fff4d6;color:#6b4e00;padding:.8rem;text-align:center;z-index:9999">This website needs JavaScript to show its content. Please enable JavaScript.</p></noscript>
+<script>
+/* Safety net: if the site's scripts never start (page opened as a file, blocked CDN, very old browser), say so. */
+setTimeout(function () {
+  if (window.__cgmBooted) return;
+  var asFile = location.protocol === 'file:';
+  var box = document.createElement('div');
+  box.setAttribute('role', 'alert');
+  box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:99999;background:#fff4d6;color:#5c4200;padding:14px 18px;font:15px/1.5 system-ui,sans-serif;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.2)';
+  box.innerHTML = asFile
+    ? '<strong>This page was opened as a file.</strong> Browsers block the website\u2019s scripts that way, so the menu, footer and content cannot load. Preview it with <code>node scripts/serve.mjs</code> (then open http://localhost:8080) or upload the site to your web host.'
+    : '<strong>The website\u2019s scripts did not load.</strong> Please check your internet connection and refresh the page.';
+  if (document.body) document.body.appendChild(box);
+  var loader = document.querySelector('.page-loader');
+  if (loader) loader.style.display = 'none';
+}, 3000);
+</script>
+<script type="module" src="js/script.js"></script>
+</body>
+</html>
