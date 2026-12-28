@@ -1,0 +1,20 @@
+/* Scroll-reveal. Content is only hidden when JavaScript is running (html.js),
+   and a 3-second fail-safe guarantees it can NEVER stay invisible. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal, .js .reveal-left, .js .reveal-right, .js .reveal-scale {
+    opacity: 0; transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1);
+    animation: reveal-failsafe 0s 3s forwards;
+  }
+  .js .reveal { transform: translateY(24px); }
+  .js .reveal-left { transform: translateX(-28px); }
+  .js .reveal-right { transform: translateX(28px); }
+  .js .reveal-scale { transform: scale(.94); }
+  .js .reveal.is-visible, .js .reveal-left.is-visible, .js .reveal-right.is-visible, .js .reveal-scale.is-visible {
+    opacity: 1; transform: none; animation: none;
+  }
+}
+@keyframes reveal-failsafe { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
