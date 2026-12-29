@@ -62,6 +62,24 @@ export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 export const MAX_DOC_BYTES = 25 * 1024 * 1024;
 
 /** Staff-only: uploads a file to Storage and returns its public URL. */
+// Shrinks photos in the browser before upload: at most 1600px on the long side, saved as WebP.
+async function shrinkImage(file) {
+  if (file.type === 'image/gif' || typeof createImageBitmap !== 'function') return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((done) => canvas.toBlob(done, 'image/webp', 0.8));
+    if (!blob || blob.type !== 'image/webp' || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]*$/, '') + '.webp', { type: 'image/webp' });
+  } catch {
+    return file; // if it can't be processed, upload the original
+  }
+}
+
 export async function uploadFile(file, { bucket = CONFIG.MEDIA_BUCKET, kind = 'image', returnPath = false } = {}) {
   if (!file) throw new Error('No file chosen');
   if (kind === 'image') {
@@ -70,6 +88,7 @@ export async function uploadFile(file, { bucket = CONFIG.MEDIA_BUCKET, kind = 'i
   } else if (file.size > MAX_DOC_BYTES) {
     throw new Error('Files must be 25 MB or smaller');
   }
+  if (kind === 'image') file = await shrinkImage(file);
   const dot = file.name.lastIndexOf('.');
   const ext = (dot > -1 ? file.name.slice(dot + 1) : 'bin').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'bin';
   const stem =

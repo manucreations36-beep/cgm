@@ -2,7 +2,6 @@
    CHRIST GLOBAL MISSIONS — core stylesheet
    Tokens → base → layout → components → header/footer → utilities
    ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap');
 
 :root {
   --navy: #123D82; --navy-deep: #0B2A5C; --navy-soft: #1B4FA0;
@@ -399,3 +398,7 @@ a.card:hover, .card:hover { box-shadow: var(--shadow); }
 .password-wrap { position: relative; }
 .password-wrap input { width: 100%; padding-right: 72px; }
 .password-wrap button { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); min-width: 60px; min-height: 36px; font-size: .85rem; font-weight: 600; color: var(--color-link); }
+main { min-height: 100vh; }
+@media (min-width: 769px) { .site-header.is-solid .brand-text span, .site-header.is-scrolled .brand-text span { color: var(--gold-text); } }
+@media (min-width: 769px) { .site-header:not(.is-scrolled):not(.is-solid) { background-image: linear-gradient(180deg, rgba(7,27,62,.85), rgba(7,27,62,0)); } }
+.page-loader { display: none; } /* show the page as soon as it can paint */

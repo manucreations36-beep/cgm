@@ -161,9 +161,12 @@ function addMobileParts(page, main) {
   join?.classList.add('d-only');
   join?.insertAdjacentHTML('afterend', '<a class="btn btn-gold m-only" href="members.html#signup">Join us</a>');
   const s = nextService();
-  hero.insertAdjacentHTML('afterend', `<div class="m-next"><h2>Next service</h2><a href="about.html#times">
-    <i class="ico fa-regular fa-calendar-days" aria-hidden="true"></i><span><strong>${s.day} · ${s.label}</strong>${s.time}</span>
-    <i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a></div>`);
+  const card = main.querySelector('.m-next span');
+  if (card) {
+    const title = document.createElement('strong');
+    title.textContent = `${s.day} · ${s.label}`;
+    card.replaceChildren(title, s.time);
+  }
 }
 
 function addStructuredData() {

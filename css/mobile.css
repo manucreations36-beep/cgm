@@ -112,3 +112,9 @@
   .whatsapp-float { left: auto; right: 14px; }
   .back-to-top { right: auto; left: 14px; }
 }
+
+/* Phones: show content at once and skip decorative animation, to save processing time. */
+@media (max-width: 768px) {
+  *, *::before, *::after { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}

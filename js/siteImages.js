@@ -61,7 +61,6 @@ function slideshow(el, urls) {
     current = i;
     el.style.setProperty('--hero-image', `url("${urls[i].replace(/"/g, '%22')}")`);
     [...dots.children].forEach((d, n) => d.setAttribute('aria-current', String(n === i)));
-    new Image().src = urls[(i + 1) % urls.length]; // preload the next one
   };
   if (urls.length > 1) {
     urls.forEach((_, i) => {
@@ -73,7 +72,14 @@ function slideshow(el, urls) {
     });
     el.append(dots);
     if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      timer = setInterval(() => show((current + 1) % urls.length), 5000);
+      // Rotate only once the visitor scrolls, taps or types, so later slides don't slow the first load.
+      const events = ['pointerdown', 'pointermove', 'keydown', 'scroll', 'touchstart'];
+      const start = () => {
+        events.forEach((n) => window.removeEventListener(n, start));
+        timer = setInterval(() => show((current + 1) % urls.length), 5000);
+      };
+      events.forEach((n) => window.addEventListener(n, start, { passive: true }));
+      dots.addEventListener('click', () => events.forEach((n) => window.removeEventListener(n, start)));
     }
   }
   show(0);
