@@ -1,6 +1,7 @@
 // =========================================================
 // login.js, staff sign in / sign up / forgot + reset password
 // =========================================================
+import { addPasswordToggles } from './password-toggle.js';
 import { supabase } from './supabase.js';
 import { redirect } from './utilities.js';
 import { CONFIG, isConfigured } from './config.js';
@@ -42,6 +43,7 @@ function handle(form, work) {
 }
 
 export async function init() {
+  addPasswordToggles();
   if (!isConfigured()) {
     $('config-warning').hidden = false;
   }
@@ -78,8 +80,9 @@ export async function init() {
     say('If that email has an account, a reset link is on its way.', 'success');
   });
 
-  handle($('form-reset'), async ({ password }) => {
+  handle($('form-reset'), async ({ password, confirm }) => {
     if (password.length < 8) throw new Error('Password must be at least 8 characters.');
+    if (password !== confirm) throw new Error('The two passwords do not match.');
     const { error } = await setNewPassword(password);
     if (error) throw error;
     redirect('admin.html');

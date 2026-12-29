@@ -1,55 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>%SITE_URL%/</loc>
+    <loc>https://www.christglobalmissions.or.ke/</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/about.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/about.html</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/ministries.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/ministries.html</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/sermons.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/sermons.html</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/events.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/events.html</loc>
     <lastmod>2026-11-17</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/missions.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/missions.html</loc>
     <lastmod>2026-11-17</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/spirit-life.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/spirit-life.html</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/gallery.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/gallery.html</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/blog.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/blog.html</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/resources.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/resources.html</loc>
     <lastmod>2026-11-14</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/give.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/give.html</loc>
     <lastmod>2026-11-17</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/contact.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/contact.html</loc>
     <lastmod>2026-11-17</lastmod>
   </url>
   <url>
-    <loc>%SITE_URL%/privacy.html</loc>
+    <loc>https://www.christglobalmissions.or.ke/privacy.html</loc>
     <lastmod>2026-11-20</lastmod>
   </url>
 </urlset>

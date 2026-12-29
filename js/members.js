@@ -5,6 +5,7 @@
 //   approved    → confidential updates, profile, privacy controls
 // Access is enforced by the database (sql/members.sql); this page only reflects it.
 // =========================================================
+import { addPasswordToggles } from './password-toggle.js';
 import { supabase, logError } from './supabase.js';
 import { CONFIG, isConfigured } from './config.js';
 import { bindForm, schemas } from './forms.js';
@@ -43,6 +44,7 @@ function handle(form, work) {
 }
 
 export async function init() {
+  addPasswordToggles();
   if (!isConfigured()) {
     $('member-config-warning').hidden = false;
     show('gate');
@@ -93,8 +95,9 @@ function wireAuthForms() {
     say('If that email has an account, a reset link is on its way.', 'success');
   });
 
-  handle($('form-m-reset'), async ({ password }) => {
+  handle($('form-m-reset'), async ({ password, confirm }) => {
     if (password.length < 8) throw new Error('Password must be at least 8 characters.');
+    if (password !== confirm) throw new Error('The two passwords do not match.');
     const { error } = await supabase.auth.updateUser({ password });
     if (error) throw error;
     recovering = false;

@@ -64,6 +64,11 @@
   .values-section .value-card h3 { color: #fff; font-size: .95rem; }
   .values-section .value-card p { color: rgba(255,255,255,.9); font-size: .82rem; line-height: 1.45; }
 
+  /* home hero: centred text, smaller Join us */
+  .page-hero--home { text-align: center; }
+  .page-hero--home .hero-actions { justify-content: center; }
+  .page-hero--home .hero-actions .btn.m-only { padding: 8px 18px; min-height: 40px; font-size: .82rem; }
+
   /* other image banners */
   .welcome-media img, .ministry-card .media-thumb, .video-frame { aspect-ratio: 16 / 9; }
 
