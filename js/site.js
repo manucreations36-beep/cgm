@@ -11,10 +11,10 @@ export const site = {
   themeScripture: 'John 6:63',
   location: 'Opposite Mephi Hospital, Kilifi, Kenya',
   mapQuery: 'Mephi%20Hospital%20Kilifi%20Kenya',
-  phone: '+254 713 203 906',
-  phoneRaw: '+254713203906',
-  whatsapp: 'https://wa.me/254713203906',
-  email: 'cgmkilifi2030@gmail.com',
+  phone: '+254 793 366 823',
+  phoneRaw: '+254793366823',
+  whatsapp: 'https://wa.me/254793366823',
+  email: 'christglobalmissions3@gmail.com',
   facebook: 'https://www.facebook.com/p/Christ-Global-Missions-61551066383847/',
   youtube: 'https://www.youtube.com/@ChristGlobalMission-r3c',
   tiktok: 'https://www.tiktok.com/@christglobalmissions',
@@ -25,12 +25,12 @@ export const site = {
 
 export const serviceTimes = [
   { day: 'Sunday', time: '7:00 - 8:30 am', label: "Ministers' Service" },
-  { day: 'Sunday', time: '9:00 - 11:30 am', label: 'Main Service' },
+  { day: 'Sunday', time: '9:00 am - 12:30 pm', label: 'Main Service' },
   { day: 'Monday', time: '6:00 pm', label: 'Prayers' },
   { day: 'Tuesday', time: 'Evening', label: 'PW Praise & Prayer' },
   { day: 'Wednesday', time: '6:00 - 8:30 pm', label: 'Midweek Service' },
   { day: 'Thursday', time: '6:00 - 7:00 pm', label: 'Discipleship Class' },
-  { day: 'Friday', time: '9:00 pm - 12:00 am', label: 'Friday Service' },
+  { day: 'Friday', time: '10:00 pm - 1:00 am', label: 'Friday Service' },
   { day: 'Saturday', time: '5:00 pm', label: 'Praise & Worship Practice' },
 ];
 

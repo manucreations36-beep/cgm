@@ -82,7 +82,7 @@ function footerHTML() {
     <div>
       <h2>Stay connected</h2>
       <ul class="footer-contact">
-        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:${site.phoneRaw}">Pastor Sifa: ${site.phone}</a></li>
+        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:${site.phoneRaw}">Pastor Wesley: ${site.phone}</a></li>
         <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:${site.email}">${site.email}</a></li>
         <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>${site.location}</span></li>
       </ul>
@@ -143,7 +143,11 @@ function addMobileParts(page, main) {
   more.addEventListener('click', (e) => { e.stopPropagation(); hamburger.click(); });
   new MutationObserver(() => more.setAttribute('aria-expanded', hamburger.getAttribute('aria-expanded')))
     .observe(hamburger, { attributes: true, attributeFilter: ['aria-expanded'] });
-  document.querySelector('.main-nav .nav-list')?.insertAdjacentHTML('beforeend', '<li class="m-only"><a href="privacy.html">Privacy Policy</a></li>');
+  document.querySelector('.main-nav .nav-list')?.insertAdjacentHTML('beforeend', `<li class="m-only"><a href="privacy.html">Privacy Policy</a></li>
+    <li class="m-only menu-social">
+      <a href="${site.instagram}" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram</a>
+      <a href="${site.tiktok}" target="_blank" rel="noopener"><i class="fa-brands fa-tiktok" aria-hidden="true"></i> TikTok</a>
+    </li>`);
 
   const hero = main.querySelector('.page-hero');
   if (page !== 'home') {
